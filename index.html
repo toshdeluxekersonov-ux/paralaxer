@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toshdeluxe - Профессиональные услуги</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    }
+    
+    body {
+      background: #000;
+      color: #e0e0e0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    
+    /* Particle Network Background */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    
+    /* Прелоадер */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 3000;
+      overflow: hidden;
+      transition: opacity 1.5s ease;
+    }
+    
+    .nickname-reveal {
+      position: relative;
+      font-size: 4.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      text-shadow: 0 0 20px rgba(0, 179, 255, 0.8), 0 0 40px rgba(0, 179, 255, 0.5);
+      opacity: 0;
+      transform: scale(1.2);
+      animation: revealText 2s ease forwards, glow 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes revealText {
+      0% { opacity: 0; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes glow {
+      0% { text-shadow: 0 0 20px rgba(0, 179, 255, 0.8), 0 0 40px rgba(0, 179, 255, 0.5); }
+      100% { text-shadow: 0 0 30px rgba(0, 179, 255, 1), 0 0 60px rgba(0, 179, 255, 0.8); }
+    }
+    
+    .tagline {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      color: #ccc;
+      opacity: 0;
+      animation: fadeIn 1.5s ease 1.5s forwards;
+      letter-spacing: 2px;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .loading-bar {
+      width: 300px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 50px;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .loading-progress {
+      position: absolute;
+      height: 100%;
+      width: 0%;
+      background: #00b3ff;
+      animation: loading 2.5s ease-in-out forwards;
+      box-shadow: 0 0 10px rgba(0, 179, 255, 0.7);
+    }
+    
+    @keyframes loading {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    
+    /* Основной контент */
+    body.hidden { opacity: 0; transition: opacity 1.5s ease; }
+    body.visible { opacity: 1; }
+    
+    header {
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 1s ease, transform 1s ease;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 1px solid rgba(0, 179, 255, 0.2);
+    }
+    
+    header.show { opacity: 1; transform: translateY(0); }
+    
+    .logo {
+      color: #00b3ff;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0, 179, 255, 0.5);
+    }
+    
+    .hero {
+      padding: 100px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+    
+    .hero.show { opacity: 1; transform: translateY(0); }
+    
+    .hero h2 {
+      font-size: 48px;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(0, 179, 255, 0.3);
+    }
+    
+    .hero p {
+      font-size: 20px;
+      color: #ccc;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .btn {
+      margin-top: 30px;
+      padding: 14px 36px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+      font-size: 16px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(45deg, #00b3ff, #0088cc);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 179, 255, 0.4);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #0088cc, #006699);
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px rgba(0, 179, 255, 0.6);
+    }
+    
+    /* Навигация */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1em;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(0, 179, 255, 0.3);
+    }
+    
+    nav a:hover, nav a.active {
+      color: #00b3ff;
+      text-shadow: 0 0 10px rgba(0, 179, 255, 0.5);
+      background: rgba(0, 179, 255, 0.1);
+      border-color: #00b3ff;
+    }
+    
+    /* Вкладки услуг */
+    .tabs-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    
+    .tab-btn {
+      padding: 12px 25px;
+      background: rgba(20, 20, 20, 0.7);
+      border: 1px solid rgba(0, 179, 255, 0.3);
+      color: #ccc;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .tab-btn:hover {
+      background: rgba(0, 179, 255, 0.1);
+      color: #00b3ff;
+    }
+    
+    .tab-btn.active {
+      background: linear-gradient(45deg, #00b3ff, #0088cc);
+      color: #000;
+      border-color: #00b3ff;
+      box-shadow: 0 0 15px rgba(0, 179, 255, 0.3);
+    }
+    
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Сетка услуг */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
+    .service-card {
+      background: rgba(20, 20, 20, 0.95);
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(0, 179, 255, 0.15);
+      transition: .4s;
+      border: 1px solid rgba(0, 179, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .service-card.visible { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 30px rgba(0, 179, 255, 0.4);
+      border: 1px solid rgba(0, 179, 255, 0.3);
+    }
+    
+    .service-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #00b3ff;
+      border-left: 4px solid #00b3ff;
+      padding-left: 10px;
+    }
+    
+    .service-desc {
+      color: #aaa;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    
+    .service-price {
+      font-size: 19px;
+      font-weight: bold;
+      margin: 12px 0;
+      color: #00b3ff;
+    }
+    
+    .add-to-cart {
+      background: linear-gradient(45deg, #00b3ff, #0088cc);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: .3s;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    
+    .add-to-cart:hover {
+      background: linear-gradient(45deg, #0088cc, #006699);
+      box-shadow: 0 4px 10px rgba(0, 179, 255, 0.4);
+    }
+    
+    /* Контакты */
+    .contacts {
+      padding: 70px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .contacts.show { opacity: 1; transform: translateY(0); }
+    
+    .contact-item {
+      margin: 25px 0;
+      font-size: 1.2em;
+    }
+    
+    .contact-item a {
+      color: #00b3ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .contact-item a:hover {
+      text-shadow: 0 0 15px rgba(0, 179, 255, 0.7);
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 20px;
+    }
+    
+    .modal-content {
+      background: #111;
+      padding: 28px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 35px rgba(0, 179, 255, 0.35);
+      border: 1px solid rgba(0, 179, 255, 0.2);
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 28px;
+      cursor: pointer;
+      transition: .3s;
+    }
+    
+    .close-modal:hover { color: #fff; }
+    
+    .modal h2 {
+      margin-bottom: 18px;
+      color: #fff;
+      font-size: 24px;
+    }
+    
+    .modal .details {
+      background: #1a1a1a;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .modal .details p {
+      margin: 6px 0;
+      color: #ccc;
+      font-size: 15px;
+    }
+    
+    .card-number {
+      margin: 18px 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+      background: #2d2d2d;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      color: #00b3ff;
+    }
+    
+    .telegram-box {
+      margin: 18px 0;
+      padding: 15px;
+      border: 1px solid #00b3ff;
+      border-radius: 8px;
+      background: rgba(0, 179, 255, 0.08);
+      color: #fff;
+      font-size: 15px;
+    }
+    
+    .telegram-box a {
+      color: #00b3ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    
+    .confirm-payment {
+      background: linear-gradient(45deg, #10b981, #06d6a0);
+      color: #fff;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+    
+    .confirm-payment:hover {
+      background: linear-gradient(45deg, #059669, #04a777);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    }
+    
+    /* Уведомление */
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 179, 255, 0.5);
+      display: none;
+      font-size: 15px;
+      border: 1px solid rgba(0, 179, 255, 0.3);
+      z-index: 2000;
+    }
+    
+    .notification.show {
+      display: block;
+      animation: fadeInOut 4s forwards;
+    }
+    
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      10% { opacity: 1; transform: translateY(0); }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(20px); }
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .nickname-reveal { font-size: 2.8rem; letter-spacing: 3px; }
+      .tagline { font-size: 1.1rem; }
+      .hero h2 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+      
+      nav a {
+        padding: 8px 16px;
+        font-size: 0.9em;
+      }
+      
+      .tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .tab-btn {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="hidden">
+  <!-- Particle Network Background -->
+  <div id="particles-js"></div>
+  
+  <!-- Загрузочный экран -->
+  <div class="preloader" id="preloader">
+    <div class="nickname-reveal">Toshdeluxe</div>
+    <div class="tagline">ПРЕМИУМ УСЛУГИ ВЫСШЕГО КАЧЕСТВА</div>
+    <div class="loading-bar">
+      <div class="loading-progress"></div>
+    </div>
+  </div>
+  
+  <!-- Основной контент -->
+  <header id="header">
+    <a href="#" class="logo">Toshdeluxe</a>
+    <nav>
+      <a href="#" class="nav-link active" data-section="services">Услуги</a>
+      <a href="#" class="nav-link" data-section="contacts">Контакты</a>
+    </nav>
+  </header>
+  
+  <section class="hero" id="hero">
+    <h2>ПРЕМИУМ УСЛУГИ</h2>
+    <p>Профессиональные решения для вашего бизнеса и личных нужд. Качество, надежность и конфиденциальность.</p>
+    <button class="btn btn-primary" id="cta-btn">Заказать сейчас</button>
+  </section>
+  
+  <section class="services" id="services">
+    <h2 class="section-title">Наши услуги</h2>
+    
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="osint">OSINT/Обучение</button>
+        <button class="tab-btn" data-tab="internet">Интернет-разведка</button>
+        <button class="tab-btn" data-tab="darknet">Darknet/Крипто</button>
+        <button class="tab-btn" data-tab="other">Другие услуги</button>
+      </div>
+      
+      <!-- Вкладка OSINT/Обучение -->
+      <div class="tab-content active" id="osint-tab">
+        <div class="services-grid">
+          <div class="service-card">
+            <h3 class="service-title">Полное обучение</h3>
+            <p class="service-desc">Полный курс по всем направлениям.</p>
+            <div class="service-price">2000₽</div>
+            <button class="add-to-cart" data-service="Полное обучение" data-price="2000">Купить</button>
+          </div>
+          
+          <div class="service-card">
+            <h3 class="service-title">Разбор личных кейсов</h3>
+            <p class="service-desc">Индивидуальный разбор ваших кейсов.</p>
+            <div class="service-price">1000₽ / 10 USDT</div>
+            <button class="add-to-cart" data-service="Разбор личных кейсов" data-price="1000">Купить</button>
+          </div>
+          
+          <div class="service-card">
+            <h3 class="service-title">Индивидуальное обучение</h3>
+            <p class="service-desc">Персональные занятия с экспертом.</p>
+            <div class="service-price">1500₽ / 15 USDT</div>
+            <button class="add-to-cart" data-service="Индивидуальное обучение" data-price="1500">Купить</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Вкладка Интернет-разведка -->
+      <div class="tab-content" id="internet-tab">
+        <div class="services-grid">
+          <div class="service-card">
+            <h3 class="service-title">Поиск информации об объекте</h3>
+            <p class="service-desc">Получение данных о человеке или организации.</p>
+            <div class="service-price">3500₽ / 35 USDT</div>
+            <button class="add-to-cart" data-service="Поиск информации об объекте" data-price="3500">Купить</button>
+          </div>
+          
+          <div class="service-card">
+            <h3 class="service-title">Отслеживание активности (web/dark)</h3>
+            <p class="service-desc">Мониторинг активности в интернете и даркнете.</p>
+            <div class="service-price">3000₽ / 30 USDT (неделя)</div>
+            <button class="add-to-cart" data-service="Отслеживание активности" data-price="3000">Купить</button>
+          </div>
+          
+          <div class="service-card">
+            <h3 class="service-title">Расширенный поиск (40+ параметров)</h3>
+            <p class="service-desc">Глубокий анализ по множеству параметров.</p>
+            <div class="service-price">4000₽ / 40 USDT</div>
+            <button class="add-to-cart" data-service="Расширенный поиск" data-price="4000">Купить</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Вкладка Darknet/Крипто -->
+      <div class="tab-content" id="darknet-tab">
+        <div class="services-grid">
+          <div class="service-card">
+            <h3 class="service-title">Анализ криптокошельков</h3>
+            <p class="service-desc">Входящие и выходящие транзакции, баланс и тд.</p>
+            <div class="service-price">5000₽ / 50 USDT</div>
+            <button class="add-to-cart" data-service="Анализ криптокошельков" data-price="5000">Купить</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Вкладка Другие услуги -->
+      <div class="tab-content" id="other-tab">
+        <div class="services-grid">
+          <div class="service-card">
+            <h3 class="service-title">Def</h3>
+            <p class="service-desc">Защита.</p>
+            <div class="service-price">1000₽</div>
+            <button class="add-to-cart" data-service="Def" data-price="1000">Купить</button>
+          </div>
+         
+          <div class="service-card">
+            <h3 class="service-title">Удаление данных из сети</h3>
+            <p class="service-desc">Удаление личной информации из интернета.</p>
+            <div class="service-price">3000₽ / 30 USDT</div>
+            <button class="add-to-cart" data-service="Удаление данных из сети" data-price="3000">Купить</button>
+          </div>
+          
+          <div class="service-card">
+            <h3 class="service-title">Создание фейковой справки</h3>
+            <p class="service-desc">Подделка справки о болезни.</p>
+            <div class="service-price">3000₽ / 30 USDT</div>
+            <button class="add-to-cart" data-service="Создание фейковой справки" data-price="3000">Купить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="contacts" id="contacts">
+    <h2 class="section-title">Контакты</h2>
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i> Email: <a href="mailto:Toshdeluxe@proton.me">Toshdeluxe@proton.me</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-telegram"></i> Telegram: <a href="https://t.me/prince_singularity" target="_blank">prince_singularity</a>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-clock"></i> Время работы: 24/7
+    </div>
+  </section>
+  
+  <!-- Модальное окно для заказа -->
+  <div class="modal" id="order-modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2>Оформление заказа</h2>
+      <div class="details">
+        <p><strong>Услуга:</strong> <span id="modal-service">Веб-разработка</span></p>
+        <p><strong>Стоимость:</strong> <span id="modal-price">15,000 ₽</span></p>
+      </div>
+      <p>Для оплаты переведите сумму на карту:</p>
+      <div class="card-number">2204 2401 2093 3876</div>
+      <div class="telegram-box">
+        После оплаты свяжитесь с нами в Telegram: <a href="https://t.me/Usereastik" target="_blank">@Usereastik</a>
+      </div>
+      <button class="confirm-payment">Я оплатил</button>
+    </div>
+  </div>
+  
+  <!-- Уведомление -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i> Ваш заказ успешно оформлен!
+  </div>
+  
+  <script>
+    // Инициализация частиц (фон как на сайте priazxc)
+    document.addEventListener('DOMContentLoaded', function() {
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 100, density: { enable: true, value_area: 800 } },
+          color: { value: "#00b3ff" },
+          shape: { type: "circle" },
+          opacity: { value: 0.5, random: true },
+          size: { value: 3, random: true },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#00b3ff",
+            opacity: 0.4,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 3,
+            direction: "none",
+            random: true,
+            straight: false,
+            out_mode: "out",
+            bounce: false
+          }
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "grab" },
+            onclick: { enable: true, mode: "push" },
+            resize: true
+          },
+          modes: {
+            grab: { distance: 200, line_linked: { opacity: 1 } },
+            push: { particles_nb: 6 }
+          }
+        },
+        retina_detect: true
+      });
+      
+      // Прелоадер
+      setTimeout(() => {
+        document.getElementById('preloader').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('preloader').style.display = 'none';
+          document.body.classList.remove('hidden');
+          document.body.classList.add('visible');
+          
+          // Показываем элементы с анимацией
+          document.getElementById('header').classList.add('show');
+          document.getElementById('hero').classList.add('show');
+          document.getElementById('services').classList.add('show');
+          document.getElementById('contacts').classList.add('show');
+          
+          // Анимация появления карточек услуг
+          const serviceCards = document.querySelectorAll('.service-card');
+          serviceCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.classList.add('visible');
+            }, 300 + index * 100);
+          });
+        }, 1500);
+      }, 3500);
+      
+      // Навигация
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetSection = this.getAttribute('data-section');
+          
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          sections.forEach(section => {
+            section.classList.remove('show');
+          });
+          
+          document.getElementById(targetSection).scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            document.getElementById(targetSection).classList.add('show');
+          }, 300);
+        });
+      });
+      
+      // Переключение вкладок
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.getAttribute('data-tab');
+          
+          // Деактивируем все кнопки и контент
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          // Активируем текущую кнопку и контент
+          btn.classList.add('active');
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+          
+          // Анимируем появление карточек
+          const serviceCards = document.querySelectorAll(`#${tabId}-tab .service-card`);
+          serviceCards.forEach((card, index) => {
+            card.classList.remove('visible');
+            setTimeout(() => {
+              card.classList.add('visible');
+            }, 300 + index * 100);
+          });
+        });
+      });
+      
+      // Модальное окно
+      const modal = document.getElementById('order-modal');
+      const closeModal = document.querySelector('.close-modal');
+      const addToCartButtons = document.querySelectorAll('.add-to-cart');
+      const confirmPayment = document.querySelector('.confirm-payment');
+      const notification = document.getElementById('notification');
+      
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const service = this.getAttribute('data-service');
+          const price = this.getAttribute('data-price');
+          
+          document.getElementById('modal-service').textContent = service;
+          document.getElementById('modal-price').textContent = price + "₽";
+          
+          modal.style.display = 'flex';
+        });
+      });
+      
+      closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+      });
+      
+      confirmPayment.addEventListener('click', function() {
+        modal.style.display = 'none';
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 4000);
+      });
+      
+      // CTA кнопка
+      document.getElementById('cta-btn').addEventListener('click', function() {
+        document.querySelector('[data-section="contacts"]').click();
+      });
+      
+      // Параллакс эффект для частиц
+      document.addEventListener('mousemove', function(e) {
+        const particles = document.getElementById('particles-js');
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        
+        particles.style.transform = `translate(-${x * 20}px, -${y * 20}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
